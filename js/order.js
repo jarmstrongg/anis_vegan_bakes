@@ -30,7 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // NUMBER_OF_SUNDAY_OPTIONS.
   const UNAVAILABLE_SUNDAY_DATES = new Set([
     "2026-11-22",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-12-27",
+    "2027-01-03"
   ]);
 
   // One-off pickup dates. Each date is offered only through its
@@ -80,6 +82,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     boulderOption.remove();
   }
+
+  // Market pickup locations. Each one appears in the location list only
+  // through its date's lastOrderDate, and offers only that one date.
+  // The location string is sent to n8n, Sheets, and emails as-is.
+  const MARKET_PICKUP_LOCATIONS = [
+    {
+      location: "Scribble Art Workshop Holiday Market, Boulder",
+      date: { value: "2026-12-06", label: "Sunday, December 6, 2026", lastOrderDate: "2026-12-03" },
+      hours: "Sunday, December 6, 12:00 PM-5:00 PM",
+      times: ["12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"],
+      address: "2299 Pearl St. | Boulder, CO",
+      mapUrl: "https://maps.app.goo.gl/L84XYFAv197FJ1TN8"
+    },
+    {
+      location: "VegFest Vegan Holiday Market, Denver",
+      date: { value: "2026-12-13", label: "Sunday, December 13, 2026", lastOrderDate: "2026-12-10" },
+      hours: "Sunday, December 13, 1:00 PM-5:00 PM",
+      times: ["1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"],
+      address: "Dry Clean Only, 3358 York Street | Denver, CO",
+      mapUrl: "https://maps.app.goo.gl/YgFbaxecq7aYDRby9"
+    }
+  ];
+
+  const getMarketPickup = (location) =>
+    MARKET_PICKUP_LOCATIONS.find((market) => market.location === location);
+
+  // Add orderable markets to the location list, right after Oakhurst.
+  const oakhurstOption = [...pickupLocation.options].find(
+    (option) => option.value === OAKHURST_PICKUP_LOCATION
+  );
+  let marketInsertAfter = oakhurstOption;
+
+  MARKET_PICKUP_LOCATIONS
+    .filter((market) => isPickupDateOrderable(market.date))
+    .forEach((market) => {
+      const option = new Option(market.location, market.location);
+
+      if (marketInsertAfter) {
+        marketInsertAfter.after(option);
+      } else {
+        pickupLocation.appendChild(option);
+      }
+
+      marketInsertAfter = option;
+    });
 
   const addPickupDateOption = (value, label) => {
     const option = document.createElement("option");
@@ -132,7 +179,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     date.innerHTML = '<option value="">Choose a Pickup Day</option>';
 
-    if (pickupLocation.value === BOULDER_PICKUP_LOCATION) {
+    const marketPickup = getMarketPickup(pickupLocation.value);
+
+    if (marketPickup) {
+      addPickupDateOption(marketPickup.date.value, marketPickup.date.label);
+    } else if (pickupLocation.value === BOULDER_PICKUP_LOCATION) {
       BOULDER_PICKUP_DATES.filter(isPickupDateOrderable).forEach(({ value, label }) => {
         addPickupDateOption(value, label);
       });
@@ -176,6 +227,13 @@ document.addEventListener('DOMContentLoaded', () => {
     "6:00 PM"
   ];
 
+  const oakhurstMarketDayTimes = [
+    "7:00 AM",
+    "8:00 AM",
+    "9:00 AM",
+    "10:00 AM"
+  ];
+
   // Thanksgiving week 2026 pickup hours (Oakhurst and Boulder only).
   const specialPickupSchedule = {
     "2026-11-24": {
@@ -197,8 +255,30 @@ document.addEventListener('DOMContentLoaded', () => {
         hours: "Wednesday, November 25, 11:00 AM-6:00 PM",
         times: oakhurstPickupTimes
       }
+    },
+
+    // Market Sundays: Oakhurst pickups move to the morning.
+    "2026-12-06": {
+      [OAKHURST_PICKUP_LOCATION]: {
+        hours: "Sunday, December 6, 7:00 AM-10:00 AM",
+        times: oakhurstMarketDayTimes
+      }
+    },
+    "2026-12-13": {
+      [OAKHURST_PICKUP_LOCATION]: {
+        hours: "Sunday, December 13, 7:00 AM-10:00 AM",
+        times: oakhurstMarketDayTimes
+      }
     }
   };
+
+  // Each market's own date and hours.
+  MARKET_PICKUP_LOCATIONS.forEach(({ location, date: { value }, hours, times }) => {
+    specialPickupSchedule[value] = {
+      ...specialPickupSchedule[value],
+      [location]: { hours, times }
+    };
+  });
 
   const pickupTimesByLocation = {
     [OAKHURST_PICKUP_LOCATION]: oakhurstPickupTimes,
@@ -228,6 +308,10 @@ document.addEventListener('DOMContentLoaded', () => {
       mapUrl: "https://maps.app.goo.gl/yNX9qi9utqCwjeWp7"
     }
   };
+
+  MARKET_PICKUP_LOCATIONS.forEach(({ location, hours, address, mapUrl }) => {
+    pickupLocationDetails[location] = { hours, address, mapUrl };
+  });
 
   const updatePickupTimes = () => {
     const specialSchedule =
@@ -511,6 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       form.reset();
 
+      populatePickupDates();
       updatePickupTimes();
       updatePickupLocationInfo();
 
