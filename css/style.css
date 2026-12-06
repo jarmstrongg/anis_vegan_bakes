@@ -878,6 +878,37 @@ img {
   color: var(--cream); 
 }
 
+/* Newsletter sign-up on the green homepage band (index.html) */
+.preorder-cta .newsletter-inline { 
+  max-width: 34rem; 
+}
+
+.preorder-cta .newsletter-note, 
+.preorder-cta .newsletter-success { 
+  color: var(--cream); 
+}
+
+.preorder-cta .newsletter-error, 
+.preorder-cta .invalid-feedback { 
+  color: #ffd9cf; 
+}
+
+.preorder-cta .form-control.is-invalid { 
+  border-color: #ffd9cf; 
+}
+
+.preorder-cta .newsletter-order-link { 
+  color: var(--cream); 
+  font-weight: 600; 
+  text-decoration: underline; 
+  text-underline-offset: 3px; 
+}
+
+.preorder-cta .newsletter-order-link:hover, 
+.preorder-cta .newsletter-order-link:focus { 
+  color: #edc483; 
+}
+
 /*----------------------------------- ORDER FORM --------------------------------------------------------------*/
 
 .page-hero { 

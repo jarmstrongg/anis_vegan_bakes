@@ -77,13 +77,13 @@
       </section>
       <section class="section">
         <div class="container">
-          <div class="order-panel mx-auto" style="max-width: 560px;">
+          <div class="order-panel mx-auto" style="max-width: 560px;" data-newsletter data-source="website">
             <h2>Sign Up</h2>
-            <form id="newsletter-form" class="row g-3 mt-1" novalidate>
+            <form id="newsletter-form" class="row g-3 mt-1" data-newsletter-form novalidate>
               <div class="hidden" aria-hidden="true">
                 <label>
                   Leave this field empty:
-                  <input name="company" id="newsletter-company" tabindex="-1" autocomplete="off">
+                  <input name="company" id="newsletter-company" tabindex="-1" autocomplete="off" data-newsletter-honeypot>
                 </label>
               </div>
 
@@ -101,6 +101,7 @@
                   maxlength="254"
                   placeholder="you@example.com"
                   aria-describedby="newsletter-help"
+                  data-newsletter-email
                   required
                 >
                 <div class="invalid-feedback">Please enter a valid email address.</div>
@@ -111,17 +112,17 @@
                 </p>
               </div>
               <div class="col-12">
-                <button class="btn btn-primary w-100" type="submit" id="newsletter-submit">Join the Newsletter</button>
+                <button class="btn btn-primary w-100" type="submit" id="newsletter-submit" data-newsletter-submit>Join the Newsletter</button>
               </div>
             </form>
 
-            <div id="newsletter-success" class="mt-2" hidden>
+            <div id="newsletter-success" class="mt-2" data-newsletter-success hidden>
               <h3>You're on the list!</h3>
               <p class="mb-3">Thanks for joining. Watch your inbox for our next update.</p>
               <a class="btn btn-primary" href="menu.html">See the Menu</a>
             </div>
 
-            <p id="newsletter-error" class="text-danger mt-3 mb-0" role="alert" hidden></p>
+            <p id="newsletter-error" class="text-danger mt-3 mb-0" role="alert" data-newsletter-error hidden></p>
           </div>
         </div>
       </section>

@@ -1053,13 +1053,61 @@
           </div>
         </section>
 
-        <!-- Primary CTA -->
+        <!-- Newsletter sign-up (uses js/newsletter.js) -->
         <section class="preorder-cta" aria-labelledby="cta-title">
           <div class="container text-center reveal">
-            <p class="eyebrow text-white">The oven is waiting</p>
-            <h2 id="cta-title">Ready for your weekly treat?</h2>
-            <p class="mx-auto mb-4" style="max-width:34rem">Place a preorder now and we'll have your fresh, plant-based bakes ready for pickup.</p>
-            <a class="btn btn-accent" href="order.html">Order Online <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+            <p class="eyebrow text-white">Stay in the loop</p>
+            <h2 id="cta-title">Join our newsletter</h2>
+            <p class="mx-auto mb-4" style="max-width:34rem">Get weekly bake announcements, pickup dates, and market news delivered to your inbox.</p>
+
+            <div class="newsletter-inline mx-auto" data-newsletter data-source="homepage">
+              <form class="row g-2 justify-content-center" data-newsletter-form novalidate>
+                <div class="hidden" aria-hidden="true">
+                  <label>
+                    Leave this field empty:
+                    <input name="company" tabindex="-1" autocomplete="off" data-newsletter-honeypot>
+                  </label>
+                </div>
+
+                <div class="col-sm-8 text-start">
+                  <label class="visually-hidden" for="home-newsletter-email">Email address</label>
+                  <input
+                    class="form-control form-control-lg"
+                    id="home-newsletter-email"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    maxlength="254"
+                    placeholder="Your email address"
+                    aria-describedby="home-newsletter-help"
+                    data-newsletter-email
+                    required
+                  >
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-sm-4">
+                  <button class="btn btn-accent btn-lg w-100" type="submit" data-newsletter-submit>Sign Up</button>
+                </div>
+              </form>
+
+              <div class="newsletter-success" data-newsletter-success hidden>
+                <p class="h4 mb-1">You're on the list!</p>
+                <p class="mb-0">Thanks for joining. Watch your inbox for our next update.</p>
+              </div>
+
+              <p class="newsletter-error mt-3 mb-0" role="alert" data-newsletter-error hidden></p>
+
+              <p id="home-newsletter-help" class="newsletter-note small mt-3 mb-0">
+                We'll only email you Ani's Vegan Bakes updates. Ask to be removed anytime.
+              </p>
+            </div>
+
+            <p class="mt-4 mb-0">
+              Ready to order? <a class="newsletter-order-link" href="order.html">Order online <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </p>
           </div>
         </section>
 
@@ -1136,6 +1184,7 @@
       <script src="js/main.js"></script>
       <script src="js/animations.js"></script>
       <script src="js/market-announcement.js"></script>
+      <script src="js/newsletter.js"></script>
 
   </body>
 </html>
